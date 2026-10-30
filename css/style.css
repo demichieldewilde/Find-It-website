@@ -153,6 +153,7 @@ a { color: inherit; }
     display: block;
     background: none; border: none; color: var(--ink);
     font-size: 22px; cursor: pointer;
+    min-width: 44px; min-height: 44px; padding: 0 8px;
   }
   .nav-inner { flex-wrap: wrap; }
   .nav-links.open {
@@ -164,6 +165,7 @@ a { color: inherit; }
     border-top: 1px solid rgba(15, 26, 23, 0.12);
     margin-top: 14px;
   }
+  .nav-links.open a:not(.nav-cta) { display: inline-block; padding: 6px 0; }
 }
 
 @media (min-width: 1081px) and (max-width: 1240px) {
