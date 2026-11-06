@@ -40,7 +40,7 @@
       <li><a href="about.html">About</a></li>
       <li class="lang-switch"><a href="pilot.html" class="active">EN</a><a href="pilot-de.html">DE</a></li>
       <li><a href="https://app.starttofind.com" class="nav-cta nav-cta-app" rel="noopener">Try the app</a></li>
-      <li><a href="pilot.html#apply" class="nav-cta">Apply for a pilot</a></li>
+      <li><a href="#waitlist" class="nav-cta">Join the waitlist</a></li>
     </ul>
   </div>
 </nav>
@@ -51,7 +51,7 @@
     <h1>Help us build StartToFind around your shop. Start for free.</h1>
     <p class="lead">A limited group of independent Vienna shops is piloting StartToFind. Encode your products yourself in the app for free, with our help getting started, or let us come to your shop and encode them for you for €1 per product. That fee comes back twice as ad credit, plus 3 years of free analytics.</p>
     <div class="btn-row" style="margin-top:28px">
-      <a href="#apply" class="btn btn-lime">Apply for a pilot →</a>
+      <a href="https://app.starttofind.com" class="btn btn-lime" rel="noopener">Start free in the app ↗</a>
       <a href="#options" class="btn btn-ghost">Compare the options</a>
     </div>
   </div>
@@ -100,7 +100,8 @@
           <li>Product search and in-store navigation for your customers</li>
           <li>Direct input into the features we build next</li>
         </ul>
-        <a href="#apply" class="btn btn-primary" data-pilot-option="self_encoding">Apply for the free pilot →</a>
+        <a href="https://app.starttofind.com" class="btn btn-primary" rel="noopener">Start free in the app ↗</a>
+        <p class="option-foot">No application needed: create your shop and start right away.</p>
       </div>
       <div class="option-card featured">
         <span class="option-tag">Option 2</span>
@@ -114,7 +115,7 @@
           <li>3 years of free analytics</li>
           <li>Example: 400 products → €400 fee → €800 ad credit</li>
         </ul>
-        <a href="#apply" class="btn btn-lime" data-pilot-option="encoding_by_us">Apply with encoding by us →</a>
+        <a href="#apply" class="btn btn-lime">Apply for encoding by us →</a>
       </div>
     </div>
 
@@ -162,7 +163,7 @@
       <h2 class="section-title">Live location to optimize your shop</h2>
       <div class="row" style="margin-top:8px; align-items:center">
         <div class="row-media">
-          <img src="img/shot-site-analytics.jpg" alt="StartToFind site analytics dashboard showing connectivity, reachability, and mobility insights for a shop floor" style="border-radius:18px; border:1px solid var(--border); box-shadow:var(--shadow)">
+          <img src="img/shot-site-analytics.jpg" alt="StartToFind shop analytics: floor-plan heatmap of the demo supermarket showing where shoppers dwell, buy, and skip aisles" style="border-radius:18px; border:1px solid var(--border); box-shadow:var(--shadow)">
         </div>
         <div class="row-text">
           <p>Those analytics show where shoppers pause and wait, which aisles they skip, where the biggest bottlenecks are, and which spots work best for visibility actions. We also run cross-correlation across all products to identify which items are bought together, so the shop can turn those patterns into promotions, bundle offers, and merchandising actions.</p>
@@ -183,7 +184,7 @@
       <div class="timeline-step">
         <div class="step-no">Step 1 · Apply</div>
         <h4>Tell us about your shop</h4>
-        <p>Fill in the short form below and choose an option. We get back to you within 2 working days.</p>
+        <p>Free pilot: create your shop in the app, no form needed. Encoding by us: fill in the short form below and we get back to you within 2 working days.</p>
       </div>
       <div class="timeline-step">
         <div class="step-no">Step 2 · Onboarding</div>
@@ -245,9 +246,9 @@
 
 <section id="apply" class="section-tight">
   <div class="container">
-    <p class="eyebrow center">Apply</p>
-    <h2 class="section-title center">Apply for a pilot</h2>
-    <p class="section-sub center">Tell us a little about your shop. We'll contact you within 2 working days, with no obligation.</p>
+    <p class="eyebrow center">Encoding by us</p>
+    <h2 class="section-title center">Apply for the pilot with encoding by us</h2>
+    <p class="section-sub center">Tell us a little about your shop. We'll contact you within 2 working days, with no obligation. Going for the free pilot? No form needed: just <a href="https://app.starttofind.com" rel="noopener" style="color:var(--dark);font-weight:700;text-decoration:underline">create your shop in the app</a>.</p>
 
     <div class="pilot-form-wrap">
       <form id="pilot-form" class="pilot-form" novalidate>
@@ -303,25 +304,12 @@
             <p id="pf-err-shop_type" class="field-error" hidden></p>
           </div>
 
-          <fieldset class="pf-field full">
-            <legend class="pf-legend">Pilot option<span class="pf-req" aria-hidden="true">*</span></legend>
-            <div class="pf-radios">
-              <label class="pf-radio">
-                <input type="radio" name="pilot_option" value="self_encoding" required>
-                <span><strong>Free pilot</strong>We encode our products ourselves in the app. €0.</span>
-              </label>
-              <label class="pf-radio">
-                <input type="radio" name="pilot_option" value="encoding_by_us" required>
-                <span><strong>Encoding by StartToFind</strong>You come to our shop and encode our products. €1 per product, back as 200% ad credit.</span>
-              </label>
-            </div>
-            <p id="pf-err-pilot_option" class="field-error" hidden></p>
-          </fieldset>
+          <input type="hidden" name="pilot_option" value="encoding_by_us">
 
           <div class="pf-field full">
-            <label for="pf-count">Approximate number of products<span id="pf-count-req" class="pf-req" aria-hidden="true" hidden>*</span></label>
-            <input id="pf-count" name="approx_product_count" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="pf-count-hint">
-            <p id="pf-count-hint" class="pf-hint">Required for encoding by StartToFind, so we can calculate the pilot fee.</p>
+            <label for="pf-count">Approximate number of products<span class="pf-req" aria-hidden="true">*</span></label>
+            <input id="pf-count" name="approx_product_count" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="pf-count-hint" required>
+            <p id="pf-count-hint" class="pf-hint">So we can calculate your pilot fee (€1 per product).</p>
             <p id="pf-fee" class="pf-fee" aria-live="polite" hidden></p>
             <p id="pf-err-approx_product_count" class="field-error" hidden></p>
           </div>
@@ -373,6 +361,26 @@
   </div>
 </section>
 
+<section id="waitlist" class="waitlist">
+  <div class="container waitlist-inner">
+    <div class="waitlist-text">
+      <p class="eyebrow">Waitlist</p>
+      <h2>Be the first to know when StartToFind launches near you.</h2>
+      <p>Leave your email address and we'll let you know when the app opens in your city. No spam, unsubscribe any time.</p>
+    </div>
+    <form class="waitlist-form" novalidate>
+      <label for="wl-email" class="visually-hidden">Email address</label>
+      <div class="waitlist-row">
+        <input id="wl-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </div>
+      <div class="pf-hp" aria-hidden="true"><label for="wl-website">Website (leave this empty)</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="waitlist-note">We only use your email to tell you about the StartToFind launch. Stored in the EU. Email <a href="mailto:info@starttofind.com">info@starttofind.com</a> to be removed.</p>
+      <p class="waitlist-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -393,7 +401,8 @@
         <h4>Get in touch</h4>
         <ul>
           <li><a href="mailto:info@starttofind.com">info@starttofind.com</a></li>
-          <li><a href="pilot.html#apply">Apply for a pilot</a></li>
+          <li><a href="pilot.html#options">Join the pilot</a></li>
+          <li><a href="#waitlist">Join the waitlist</a></li>
         </ul>
       </div>
     </div>
@@ -405,6 +414,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/waitlist.js"></script>
 <script src="js/pilot.js"></script>
 </body>
 </html>

@@ -106,6 +106,7 @@
     initCalculator();
     initOptionLinks();
     initForm();
+    prefillCountFromCalculator();
   });
 
   // ── Calculator ────────────────────────────────────────────────────────────
@@ -146,6 +147,20 @@
     });
   }
 
+  // "Apply for encoding by us" links: carry the calculator's product count into the form.
+  function prefillCountFromCalculator() {
+    var calc = document.getElementById("calc-products");
+    var countInput = document.getElementById("pf-count");
+    if (!calc || !countInput) return;
+    document.querySelectorAll('a[href="#apply"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (countInput.value.trim()) return;
+        var n = parseCount(calc.value);
+        if (n !== null && !isNaN(n)) { countInput.value = String(n); countInput.dispatchEvent(new Event("input")); }
+      });
+    });
+  }
+
   // ── Form ──────────────────────────────────────────────────────────────────
   function initForm() {
     var form = document.getElementById("pilot-form");
@@ -163,8 +178,11 @@
     var countReq = document.getElementById("pf-count-req");
     var feeOut = document.getElementById("pf-fee");
 
+    // The free pilot needs no form (shops sign up in the app), so the page
+    // ships a fixed hidden pilot_option=encoding_by_us. Radios still work if present.
     function option() {
-      var r = form.querySelector('input[name="pilot_option"]:checked');
+      var r = form.querySelector('input[name="pilot_option"]:checked') ||
+        form.querySelector('input[type="hidden"][name="pilot_option"]');
       return r ? r.value : "";
     }
 

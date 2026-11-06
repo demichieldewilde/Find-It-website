@@ -6,6 +6,7 @@
 <title>Product: What's already built | StartToFind</title>
 <meta name="description" content="A walkthrough of what's already working in the StartToFind app today: local product search, automated indoor mapping, shop mode with self-checkout, SME storefronts, predictive advertising, and accessibility analytics.">
 <meta name="robots" content="index, follow">
+<meta name="api-url" content="https://api.starttofind.com">
 <link rel="canonical" href="https://starttofind.com/product.html">
 <link rel="alternate" hreflang="en" href="https://starttofind.com/product.html">
 <link rel="alternate" hreflang="de-AT" href="https://starttofind.com/product-de.html">
@@ -39,7 +40,7 @@
       <li><a href="about.html">About</a></li>
       <li class="lang-switch"><a href="product.html" class="active">EN</a><a href="product-de.html">DE</a></li>
       <li><a href="https://app.starttofind.com" class="nav-cta nav-cta-app" rel="noopener">Try the app</a></li>
-      <li><a href="pilot.html#apply" class="nav-cta">Apply for a pilot</a></li>
+      <li><a href="#waitlist" class="nav-cta">Join the waitlist</a></li>
     </ul>
   </div>
 </nav>
@@ -192,7 +193,7 @@
 
     <div class="row reverse">
       <div class="row-media">
-        <img src="img/shot-site-analytics.jpg" alt="StartToFind Site Analytics dashboard showing a connectivity map, reachability status, and network efficiency metrics">
+        <img src="img/shot-site-analytics.jpg" alt="StartToFind shop analytics: floor-plan heatmap of the demo supermarket showing where shoppers dwell, buy, and skip aisles">
       </div>
       <div class="row-text">
         <span class="status-pill">Live in the app</span>
@@ -254,13 +255,33 @@
 <section class="section-tight">
   <div class="container">
     <div class="cta-banner">
-      <span class="badge" style="background:rgba(217,249,157,0.14)">Pilot · Vienna</span>
+      <span class="badge">Pilot · Vienna</span>
       <h2>Want your shop mapped into this?</h2>
       <p>Join the pilot: encode your products yourself for free, or let us encode them for €1 per product, paid back as 200% ad credit. Either way you get direct input into what we build next.</p>
       <div class="btn-row" style="justify-content:center">
-        <a href="pilot.html#apply" class="btn btn-lime">See pilot details →</a>
+        <a href="pilot.html#options" class="btn btn-lime">See pilot details →</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="waitlist" class="waitlist">
+  <div class="container waitlist-inner">
+    <div class="waitlist-text">
+      <p class="eyebrow">Waitlist</p>
+      <h2>Be the first to know when StartToFind launches near you.</h2>
+      <p>Leave your email address and we'll let you know when the app opens in your city. No spam, unsubscribe any time.</p>
+    </div>
+    <form class="waitlist-form" novalidate>
+      <label for="wl-email" class="visually-hidden">Email address</label>
+      <div class="waitlist-row">
+        <input id="wl-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </div>
+      <div class="pf-hp" aria-hidden="true"><label for="wl-website">Website (leave this empty)</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="waitlist-note">We only use your email to tell you about the StartToFind launch. Stored in the EU. Email <a href="mailto:info@starttofind.com">info@starttofind.com</a> to be removed.</p>
+      <p class="waitlist-msg" role="status" aria-live="polite" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -284,7 +305,8 @@
         <h4>Get in touch</h4>
         <ul>
           <li><a href="mailto:info@starttofind.com">info@starttofind.com</a></li>
-          <li><a href="pilot.html#apply">Apply for a pilot</a></li>
+          <li><a href="pilot.html#options">Join the pilot</a></li>
+          <li><a href="#waitlist">Join the waitlist</a></li>
         </ul>
       </div>
     </div>
@@ -296,5 +318,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/waitlist.js"></script>
 </body>
 </html>

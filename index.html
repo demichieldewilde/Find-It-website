@@ -6,6 +6,7 @@
 <title>StartToFind | Local search &amp; indoor navigation for independent shops</title>
 <meta name="description" content="StartToFind is a free local search and indoor navigation platform for independent shops. Vienna pilot now open: free if you encode your products yourself, or €1 per product with encoding by us, paid back as 200% ad credit plus 3 years of free analytics.">
 <meta name="robots" content="index, follow">
+<meta name="api-url" content="https://api.starttofind.com">
 <link rel="canonical" href="https://starttofind.com/">
 <link rel="alternate" hreflang="en" href="https://starttofind.com/">
 <link rel="alternate" hreflang="de-AT" href="https://starttofind.com/index-de.html">
@@ -39,7 +40,7 @@
       <li><a href="about.html">About</a></li>
       <li class="lang-switch"><a href="index.html" class="active">EN</a><a href="index-de.html">DE</a></li>
       <li><a href="https://app.starttofind.com" class="nav-cta nav-cta-app" rel="noopener">Try the app</a></li>
-      <li><a href="pilot.html#apply" class="nav-cta">Apply for a pilot</a></li>
+      <li><a href="#waitlist" class="nav-cta">Join the waitlist</a></li>
     </ul>
   </div>
 </nav>
@@ -50,7 +51,7 @@
     <h1>The local search &amp; indoor navigation platform for independent shops.</h1>
     <p class="lead">StartToFind helps customers discover local shops online, guides them straight to the product once they're inside, and gives shop owners the data-driven advertising big retailers already have, all free at the core.</p>
     <div class="btn-row">
-      <a href="pilot.html#apply" class="btn btn-lime">Apply for a pilot →</a>
+      <a href="pilot.html#options" class="btn btn-lime">Join the pilot →</a>
       <a href="https://app.starttofind.com" class="btn btn-ghost" rel="noopener">Try the app ↗</a>
       <a href="product.html" class="btn btn-ghost">See what's already built</a>
     </div>
@@ -59,7 +60,7 @@
         <source src="video/search-and-navigation.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="caption" style="color:rgba(255,255,255,0.5)">A live screen recording from the working app: searching for a room and getting routed to it.</p>
+    <p class="caption">A live screen recording from the working app: searching for a product in our demo supermarket and getting routed to the shelf.</p>
   </div>
 </header>
 
@@ -171,11 +172,11 @@
 <section class="section-tight">
   <div class="container">
     <div class="cta-banner">
-      <span class="badge" style="background:rgba(217,249,157,0.14)">Pilot · Vienna</span>
+      <span class="badge">Pilot · Vienna</span>
       <h2>Help shape the product. Join for free, or let us encode your products.</h2>
-      <p>Two ways to join the Vienna pilot. <strong style="color:var(--lime)">Free pilot:</strong> you encode your products yourself in the app, and we help you with onboarding. <strong style="color:var(--lime)">Encoding by us:</strong> we come to your shop and encode your products for €1 per product. That fee comes back at a <strong style="color:var(--lime)">200% rate</strong> as ad credit, plus <strong style="color:var(--lime)">3 years of free analytics</strong>. Example: 400 products → €400 fee → €800 ad credit.</p>
+      <p>Two ways to join the Vienna pilot. <strong>Free pilot:</strong> create your shop in the app and encode your products yourself, no application needed. We help you with onboarding. <strong>Encoding by us:</strong> we come to your shop and encode your products for €1 per product. That fee comes back at a <strong>200% rate</strong> as ad credit, plus <strong>3 years of free analytics</strong>. Example: 400 products → €400 fee → €800 ad credit.</p>
       <div class="btn-row" style="justify-content:center">
-        <a href="pilot.html#apply" class="btn btn-lime">See pilot details →</a>
+        <a href="pilot.html#options" class="btn btn-lime">See pilot details →</a>
       </div>
     </div>
   </div>
@@ -188,6 +189,26 @@
       <span class="partner-badge">XISTA</span>
       <span class="partner-badge">Startup Austria</span>
     </div>
+  </div>
+</section>
+
+<section id="waitlist" class="waitlist">
+  <div class="container waitlist-inner">
+    <div class="waitlist-text">
+      <p class="eyebrow">Waitlist</p>
+      <h2>Be the first to know when StartToFind launches near you.</h2>
+      <p>Leave your email address and we'll let you know when the app opens in your city. No spam, unsubscribe any time.</p>
+    </div>
+    <form class="waitlist-form" novalidate>
+      <label for="wl-email" class="visually-hidden">Email address</label>
+      <div class="waitlist-row">
+        <input id="wl-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </div>
+      <div class="pf-hp" aria-hidden="true"><label for="wl-website">Website (leave this empty)</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="waitlist-note">We only use your email to tell you about the StartToFind launch. Stored in the EU. Email <a href="mailto:info@starttofind.com">info@starttofind.com</a> to be removed.</p>
+      <p class="waitlist-msg" role="status" aria-live="polite" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -211,7 +232,8 @@
         <h4>Get in touch</h4>
         <ul>
           <li><a href="mailto:info@starttofind.com">info@starttofind.com</a></li>
-          <li><a href="pilot.html#apply">Apply for a pilot</a></li>
+          <li><a href="pilot.html#options">Join the pilot</a></li>
+          <li><a href="#waitlist">Join the waitlist</a></li>
         </ul>
       </div>
     </div>
@@ -223,5 +245,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/waitlist.js"></script>
 </body>
 </html>
