@@ -1,4 +1,4 @@
-/* Pilot page: fee / ad-credit calculator and the pilot application form.
+/* Pilot page: the application form for the pilot with encoding by us.
  * Used by pilot.html and pilot-de.html. The page language comes
  * from <html lang>; the API base URL from <meta name="api-url">. For local
  * testing, ?api=http://localhost:3000 overrides it (localhost / 127.0.0.1 only).
@@ -46,17 +46,17 @@
     },
     de: {
       required: "Dieses Feld ist erforderlich.",
-      too_long: "Bitte höchstens {max} Zeichen verwenden.",
-      email_invalid: "Bitte eine gültige E-Mail-Adresse eingeben.",
-      phone_invalid: "Bitte eine gültige Telefonnummer eingeben.",
-      count_invalid: "Bitte eine ganze Zahl zwischen 0 und 1.000.000 eingeben.",
-      count_required: "Bitte eine ungefähre Produktanzahl angeben, damit wir die Pilotgebühr berechnen können.",
-      option_required: "Bitte eine der Pilot-Optionen wählen.",
-      shop_type_required: "Bitte eine Geschäftsart wählen.",
-      consent_required: "Bitte dem Datenschutzhinweis zustimmen, damit wir Sie kontaktieren können.",
+      too_long: "Bitte verwenden Sie höchstens {max} Zeichen.",
+      email_invalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      phone_invalid: "Bitte geben Sie eine gültige Telefonnummer ein.",
+      count_invalid: "Bitte geben Sie eine ganze Zahl zwischen 0 und 1.000.000 ein.",
+      count_required: "Bitte geben Sie eine ungefähre Produktanzahl an, damit wir die Pilotgebühr berechnen können.",
+      option_required: "Bitte wählen Sie eine der Pilot-Optionen.",
+      shop_type_required: "Bitte wählen Sie eine Geschäftsart.",
+      consent_required: "Bitte stimmen Sie dem Datenschutzhinweis zu, damit wir Sie kontaktieren können.",
       summary: "Bitte korrigieren Sie die markierten Felder.",
       sending: "Wird gesendet …",
-      rate_limited: "Zu viele Bewerbungen aus diesem Netzwerk. Bitte später erneut versuchen oder uns per E-Mail schreiben.",
+      rate_limited: "Zu viele Bewerbungen aus diesem Netzwerk. Bitte versuchen Sie es später erneut oder schreiben Sie uns per E-Mail.",
       network: "Ihre Bewerbung konnte nicht gesendet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder schreiben Sie uns direkt per E-Mail.",
       server: "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut, oder schreiben Sie uns direkt per E-Mail.",
       years: function (n) { return n + " Jahre"; },
@@ -66,7 +66,7 @@
       success_free: "Ihr kostenloses Pilotprojekt: keine Gebühr, Sie erfassen Ihre Produkte in der App und wir helfen beim Start.",
       mail_subject: "StartToFind Pilotprojekt – Bewerbung",
       mail_intro: "Hallo StartToFind-Team, ich möchte mich für ein Pilotprojekt bewerben:",
-      option_names: { self_encoding: "Kostenloses Pilotprojekt (Erfassung selbst)", encoding_by_us: "Pilotprojekt mit Erfassung durch StartToFind" }
+      option_names: { self_encoding: "Kostenloses Pilotprojekt (Selbsterfassung)", encoding_by_us: "Pilotprojekt mit Erfassung durch StartToFind" }
     }
   }[lang];
 
@@ -102,64 +102,7 @@
     return String(base).replace(/\/+$/, "");
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    initCalculator();
-    initOptionLinks();
-    initForm();
-    prefillCountFromCalculator();
-  });
-
-  // ── Calculator ────────────────────────────────────────────────────────────
-  function initCalculator() {
-    var input = document.getElementById("calc-products");
-    if (!input) return;
-    var feeEl = document.getElementById("calc-fee");
-    var creditEl = document.getElementById("calc-credit");
-    var yearsEl = document.getElementById("calc-years");
-    function update() {
-      var n = parseCount(input.value);
-      if (n === null || isNaN(n)) n = 0;
-      var t = terms(n);
-      feeEl.textContent = money.format(t.fee);
-      creditEl.textContent = money.format(t.credit);
-      if (yearsEl) yearsEl.textContent = T.years(ANALYTICS_YEARS);
-    }
-    input.addEventListener("input", update);
-    update();
-  }
-
-  // "Choose this option" links in the option cards preselect the radio in the form.
-  function initOptionLinks() {
-    document.querySelectorAll("[data-pilot-option]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        var value = link.getAttribute("data-pilot-option");
-        var radio = document.querySelector('#pilot-form input[name="pilot_option"][value="' + value + '"]');
-        if (!radio) return;
-        radio.checked = true;
-        radio.dispatchEvent(new Event("change", { bubbles: true }));
-        var calc = document.getElementById("calc-products");
-        var countInput = document.getElementById("pf-count");
-        if (value === "encoding_by_us" && calc && countInput && !countInput.value.trim()) {
-          var n = parseCount(calc.value);
-          if (n !== null && !isNaN(n)) { countInput.value = String(n); countInput.dispatchEvent(new Event("input")); }
-        }
-      });
-    });
-  }
-
-  // "Apply for encoding by us" links: carry the calculator's product count into the form.
-  function prefillCountFromCalculator() {
-    var calc = document.getElementById("calc-products");
-    var countInput = document.getElementById("pf-count");
-    if (!calc || !countInput) return;
-    document.querySelectorAll('a[href="#apply"]').forEach(function (link) {
-      link.addEventListener("click", function () {
-        if (countInput.value.trim()) return;
-        var n = parseCount(calc.value);
-        if (n !== null && !isNaN(n)) { countInput.value = String(n); countInput.dispatchEvent(new Event("input")); }
-      });
-    });
-  }
+  document.addEventListener("DOMContentLoaded", initForm);
 
   // ── Form ──────────────────────────────────────────────────────────────────
   function initForm() {
@@ -285,7 +228,7 @@
         contact_name: val("contact_name"),
         email: val("email"),
         phone: val("phone"),
-        city: val("city") || "Vienna",
+        city: val("city") || (lang === "de" ? "Wien" : "Vienna"),
         address: val("address"),
         shop_type: val("shop_type"),
         pilot_option: option(),
