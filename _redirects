@@ -1,0 +1,10 @@
+# The Ukrainian pages were removed on 2026-10-17 (the app keeps uk; the site is
+# EN + DE only). Google still had them indexed, so send them to the English page.
+/index-uk        /          301
+/index-uk.html   /          301
+/product-uk      /product   301
+/product-uk.html /product   301
+/pilot-uk        /pilot     301
+/pilot-uk.html   /pilot     301
+/about-uk        /about     301
+/about-uk.html   /about     301

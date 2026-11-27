@@ -3,41 +3,41 @@
   <url>
     <loc>https://starttofind.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/index-de.html"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/index-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/index-de.html</loc>
+    <loc>https://starttofind.com/index-de</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/index-de.html"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/index-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/product.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/product.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/product-de.html"/>
+    <loc>https://starttofind.com/product</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/product"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/product-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/product-de.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/product.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/product-de.html"/>
+    <loc>https://starttofind.com/product-de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/product"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/product-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/pilot.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/pilot.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/pilot-de.html"/>
+    <loc>https://starttofind.com/pilot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/pilot"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/pilot-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/pilot-de.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/pilot.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/pilot-de.html"/>
+    <loc>https://starttofind.com/pilot-de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/pilot"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/pilot-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/about.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/about-de.html"/>
+    <loc>https://starttofind.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/about-de"/>
   </url>
   <url>
-    <loc>https://starttofind.com/about-de.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/about-de.html"/>
+    <loc>https://starttofind.com/about-de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starttofind.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://starttofind.com/about-de"/>
   </url>
 </urlset>
